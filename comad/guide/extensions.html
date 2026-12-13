@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta.title">Extensions — Comad 가이드</title>
-<meta name="description" content="comad-world-extensions 가이드 — 34 hooks + 15 skills (T6 자가진화, Approval-Gated Destruction, Proof-Driven QA, Codex 병렬 외주)" data-i18n-meta="meta.desc">
+<meta name="description" content="comad-world-extensions 가이드 — Frontier-Lean v2.0: 34 hooks (core active) + 34 unified skills + 3 client rules (Claude Code · Codex · Antigravity 3-Way 연속성)" data-i18n-meta="meta.desc">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/guide.css">
 <link rel="stylesheet" href="/comad/assets/css/comad-shared.css">
@@ -37,8 +37,8 @@
     <div class="toc-title">Extensions</div>
     <a href="#install" data-i18n="toc.install">설치</a>
     <a href="#hooks" data-i18n="toc.hooks">훅 34종</a>
-    <a href="#rules" data-i18n="toc.rules">규칙 7종</a>
-    <a href="#skills" data-i18n="toc.skills">스킬 21종</a>
+    <a href="#rules" data-i18n="toc.rules">헌법 3종</a>
+    <a href="#skills" data-i18n="toc.skills">스킬 34종</a>
     <a href="#parallel" data-i18n="toc.parallel">comad-parallel 심화</a>
     <a href="#t6" data-i18n="toc.t6">T6 자가진화 루프</a>
     <a href="#repo" data-i18n="toc.repo">레포 / 라이선스</a>
@@ -47,17 +47,17 @@
   <main>
 
     <div class="page-hero">
-      <h1 data-i18n-html="h1">Extensions — <em>34 hooks + 21 skills + 7 rules</em></h1>
+      <h1 data-i18n-html="h1">Extensions — <em>34 hooks + 34 skills + 3 rules</em></h1>
       <p class="page-desc" data-i18n-html="page.desc">
-        코마드월드(<code>~/.claude/</code>) 위에 얹는 자가진화·안전·증명 레이어. Claude Code OAuth 사용자를 위한 로컬 전용 확장,
-        외부 서비스 의존성 없음. 복사 기반 설치, Python stdlib + bash 만 사용.
+        Claude Code · Codex · Google Antigravity를 하나의 연속된 작업 공간으로 묶는 <strong>Frontier-Lean v2.0</strong> 물리 경계·3-Way 작업 연속성 레이어.
+        상시 규칙은 클라이언트당 <code>&le; 3.5 KB</code>로 유지하고 자연어 정규식 <code>Stop</code> 검열 대신 비가역 실행 경계와 무인 <code>auto_checkpoint</code>만 기본 활성화합니다.
       </p>
       <div class="tag-row">
         <span class="tag">Python 3</span>
         <span class="tag">bash</span>
         <span class="tag accent" data-i18n="tag.hooks">34 hooks</span>
-        <span class="tag warm" data-i18n="tag.skills">21 skills</span>
-        <span class="tag" data-i18n="tag.rules">7 rules</span>
+        <span class="tag warm" data-i18n="tag.skills">34 skills</span>
+        <span class="tag" data-i18n="tag.rules">3 rules</span>
 
       </div>
     </div>
@@ -145,33 +145,27 @@ cd ~/Programmer/01-comad/comad-world-extensions
       </table>
     </section>
 
-    <!-- ── 규칙 7종 ── -->
+    <!-- ── 헌법 3종 ── -->
     <section id="rules">
-      <h2 data-i18n="rules.h2">규칙 7종</h2>
-      <p class="page-desc" data-i18n="rules.desc">훅이 기계적으로 막을 수 있는 것은 훅으로, <strong>판정이 사람 몫인 것</strong>은 규칙으로 남긴다.
-        같은 실수가 2회 이상 관측된 메모리만 <code>rules/</code> 로 승격되며, 승격은 evolve 파이프라인이 수행한다.
-        상시 차단이 어려운 판단(오탐이 잦아 가드가 죽는 영역)이 여기로 온다. 근거가 한 레포에만 있는 규칙(sync-integrity·authz-server-side-every-path)은 2026-09-03 부터 그 레포의 <code>.claude/rules/</code> 로 이관했다.</p>
+      <h2 data-i18n="rules.h2">헌법 3종</h2>
+      <p class="page-desc" data-i18n="rules.desc">2026-12-13 Frontier-Lean v2.0 개편으로 기존 58.6 KB(규칙 7종) 상시 컨텍스트 세금을 걷어내고, 세 클라이언트의 상시 규칙을 각각 3.5 KB 이하 사용자 헌법 3종으로 단일화했습니다(기존 7종 도메인 규칙은 레포 로컬 린트 및 아카이브 참조로 이관).</p>
       <table class="data-table">
         <thead><tr>
-          <th data-i18n="th.rule">규칙</th>
-          <th data-i18n="th.what">무엇을 막나</th>
+          <th data-i18n="th.rule">클라이언트 헌법</th>
+          <th data-i18n="th.what">역할 및 예산</th>
         </tr></thead>
         <tbody>
-          <tr><td><code>guard-scope-discipline</code></td><td data-i18n="rule.guard">가드의 감시 범위가 넓어 오탐이 쌓이는 것 — 오탐이 반복되면 사람이 가드를 무시하고, 그 순간 가드가 죽는다</td></tr>
-          <tr><td><code>untrusted-content-egress</code></td><td data-i18n="rule.egress">외부에서 읽은 내용을 지시로 받아들이는 것 — 유입에서 유출로 이어지는 경로에 사람을 둔다</td></tr>
-          <tr><td><code>first-match-rule-ordering</code></td><td data-i18n="rule.order">순차 first-match 체인에서 넓은 규칙이 위에 있어 좁은 규칙이 도달 불가가 되는 것</td></tr>
-          <tr><td><code>standalone-bundle-trace</code></td><td data-i18n="rule.bundle">번들러 trace 밖 프로세스(spawn 워커·별도 프로세스)의 의존성 누락 — 로컬은 되는데 배포에서만 죽는 조합</td></tr>
-          <tr><td><code>frontend-overflow-and-modal-traps</code></td><td data-i18n="rule.fe">텍스트 잘림 3대 원인·모달 스크롤 보존·시트 안에서 스크롤을 어디에 거나</td></tr>
-          <tr><td><code>prototype-isolation</code></td><td data-i18n="rule.proto">확정되지 않은 시안이 프로덕션에 섞이는 것 — 마커가 있을 때만 도는 훅과 짝</td></tr>
-          <tr><td><code>secrets-never-in-responses</code></td><td data-i18n="rule.secrets">응답 직렬화에 비밀번호 해시·토큰·쿠키·API 키를 싣는 것 — 가린(redact) 필드는 저장 왕복에서 «빈 값 = 변경 없음»으로 보존</td></tr>
+          <tr><td><code>CLAUDE.md</code> (Claude Code)</td><td data-i18n="rule.claude">3.2 KB 상시 헌법 — Discord 응답·프로드 배포 네이티브 <code>ask</code> 경계, 무질문 가역 실행 + <code>Prove It Works</code>, 3-Way 메모리 브릿지</td></tr>
+          <tr><td><code>AGENTS.md</code> (Codex Astra)</td><td data-i18n="rule.codex">3.4 KB 상시 헌법 — 프론티어 자율 라우팅(강제 하위 강등 제거), 실행 증명 적대적 리뷰, 3-Way 메모리 브릿지 & 무인 <code>auto_checkpoint</code></td></tr>
+          <tr><td><code>rules/AGENTS.md</code> (Google Antigravity)</td><td data-i18n="rule.gemini">3.4 KB 플러그인 헌법 — Turn Batching, 시크릿 무복제 <code>comad-brain</code> 런처, strict protojson <code>SessionStart</code> & <code>PreToolUse</code> <code>boundary_guard.py</code></td></tr>
         </tbody>
       </table>
     </section>
 
-    <!-- ── 스킬 21종 ── -->
+    <!-- ── 스킬 34종 ── -->
     <section id="skills">
-      <h2 data-i18n="skills.h2">스킬 21종</h2>
-      <p data-i18n="scope.desc">아래 15종은 Extensions 설치 대상입니다. 운영 환경의 comad-* 21종은 여기서 harness-report를 제외한 14종, Studio 6종, 로컬 전용 comad-sound입니다. 규칙 7종은 별도 관리합니다.</p><p><a href="studio.html">Studio ↗</a> · <a href="https://github.com/kinkos1234/comad-world/tree/main/docs/game-studio">Game Studio ↗</a></p>
+      <h2 data-i18n="skills.h2">스킬 34종</h2>
+      <p data-i18n="scope.desc">단일 원본(core/skills) 통합 스킬은 총 34종입니다: 아래 Extensions 26종 + Studio 시각/미디어 6종 + Core 로컬 자산 2종(comad-photo · comad-sound)이 Claude Code · Codex · Google Antigravity 세 클라이언트에 동일하게 배포됩니다.</p><p><a href="studio.html">Studio ↗</a> · <a href="https://github.com/kinkos1234/comad-world/tree/main/docs/game-studio">Game Studio ↗</a></p>
       <table class="data-table">
         <thead><tr>
           <th data-i18n="th.skill">스킬</th>
@@ -194,6 +188,17 @@ cd ~/Programmer/01-comad/comad-world-extensions
           <tr><td><code>comad-evolve</code></td><td data-i18n="skill.evolve">개선 후보 수집</td><td><code>cron-harvest.sh</code></td></tr>
           <tr><td><code>comad-promote</code></td><td data-i18n="skill.promote">규칙 승격 검토와 훅 등록</td><td><code>promote-dryrun.py / register-hook.py</code></td></tr>
           <tr><td><code>comad-init-project</code></td><td data-i18n="skill.init-project">프로젝트 초기화</td><td><code>init-project.py</code></td></tr>
+          <tr><td><code>comad-handoff</code></td><td data-i18n="skill.handoff">3-Way 경량 인수인계(<code>.comad/sessions/</code>) 및 로컬 <code>--archive</code> 보관</td><td><code>memory_bridge.py</code></td></tr>
+          <tr><td><code>comad-dream</code></td><td data-i18n="skill.dream">메모리 백업 후 중복 병합·압축 및 색인 복구</td><td><code>dream.py</code></td></tr>
+          <tr><td><code>comad-sync</code></td><td data-i18n="skill.sync">단일 원본 스킬·규칙 드리프트 감사 및 3-Client 동기화</td><td><code>sync_skills.py</code>, <code>audit.py</code></td></tr>
+          <tr><td><code>comad-poteto-mode</code></td><td data-i18n="skill.poteto"><code>pstack</code> 기반 22개 엔지니어링 플레이북 라우팅 및 실행 증명 완결</td><td><code>playbooks/*.md</code></td></tr>
+          <tr><td><code>comad-blast-radius</code></td><td data-i18n="skill.blast">변경 영향 반경을 실행 증거(One Safety Fact)와 git 이력으로 역추적</td><td>—</td></tr>
+          <tr><td><code>comad-benchmark</code></td><td data-i18n="skill.bench">성능 수치 보고 전 7대 검증 질문(병목·물리 한계·교차 반복) 실측</td><td>—</td></tr>
+          <tr><td><code>comad-correct</code></td><td data-i18n="skill.correct">반복 실수를 Trust Pyramid 구조 계층(아키텍처→타입→린트→테스트)으로 차단</td><td>—</td></tr>
+          <tr><td><code>comad-unslop</code></td><td data-i18n="skill.unslop">서술형 변명 주석·타입 억제 및 문서 상투어 제거</td><td>—</td></tr>
+          <tr><td><code>comad-verify-gen</code></td><td data-i18n="skill.verifygen">프로젝트 전용 런타임 검증 스킬(<code>verify-&lt;app&gt;</code>) 및 형식 검증 생성</td><td><code>feature-map-example/</code></td></tr>
+          <tr><td><code>comad-worklog</code></td><td data-i18n="skill.worklog">장시간 자율 실행 의사결정·증거·결과를 <code>decisions.tsv</code>로 감사</td><td><code>log.sh</code></td></tr>
+          <tr><td><code>prompt-enhancer</code></td><td data-i18n="skill.sharpen">모호한 요청을 원본 재료·검증 도구·외부 객관 체크 중심으로 심화</td><td>—</td></tr>
         </tbody>
       </table>
     </section>
@@ -305,7 +310,7 @@ parallel.sh run-all "프로젝트 컨텍스트"
 
 <footer style="text-align:center;color:var(--text-dim);font-size:0.78rem;padding:3rem 1rem 4rem;border-top:1px solid var(--border);margin-top:4rem;">
   <div data-i18n-html="footer.links">comad-world-extensions · <a href="https://github.com/kinkos1234/comad-world-extensions" style="color:var(--teal)">GitHub</a> · <a href="/comad">소개 페이지</a> · <a href="index.html">가이드 홈</a></div>
-  <div style="margin-top:0.5rem;" data-i18n="footer.sub">MIT License · 34 hooks + 15 skills</div>
+  <div style="margin-top:0.5rem;" data-i18n="footer.sub">MIT License · 34 hooks + 34 unified skills + 3 client rules</div>
 </footer>
 
 <script>
@@ -314,33 +319,40 @@ window.I18N_DICT = {
     'skill.evolve': 'Collect improvement candidates',
     'skill.promote': 'Review rules and register hooks',
     'skill.init-project': 'Initialize a project',
-    'scope.desc': 'Extensions installs the 15 entries below. The 21 local comad-* directories include 14 of these (excluding harness-report), six Studio skills and the local comad-sound assets. The seven rules are managed separately.',
+    'skill.handoff': '3-Way lightweight session handoff (.comad/sessions/) and local --archive snapshot',
+    'skill.dream': 'Back up, deduplicate, compact, and re-index project & client memories',
+    'skill.sync': 'Single-source skill/rule drift audit and 3-client bundle synchronization',
+    'skill.poteto': 'pstack-based 22 engineering playbooks with execution-proven completion',
+    'skill.blast': 'Trace blast radius beyond grep and prove One Safety Fact by execution',
+    'skill.bench': 'Verify 7 benchmark questions (bottleneck, speed-of-light, interleaved runs) before reporting',
+    'skill.correct': 'Block recurring mistakes at the highest Trust Pyramid layer (architecture -> types -> lint -> test)',
+    'skill.unslop': 'Strip excuse comments, blind type suppressions, and AI filler prose',
+    'skill.verifygen': 'Generate project-specific runtime verification skills (verify-<app>) and formal checks',
+    'skill.worklog': 'Record and audit autonomous multi-step decisions in decisions.tsv against transcripts',
+    'skill.sharpen': 'Deepen ambiguous prompts around raw materials, verification tools, and outside checks',
+    'scope.desc': 'The single-source core defines 34 unified skills across Claude Code, Codex, and Google Antigravity: the 26 Extensions skills below, 6 Studio visual/media skills, and 2 core asset skills (comad-photo and comad-sound).',
     'ctx.desc': 'Check for a handoff before a new phase above 300,000 context tokens.',
     'meta.title': 'Extensions — Comad Guide',
-    'meta.desc': 'Guide for comad-world-extensions — 34 hooks + 15 skills (T6 self-evolve, Approval-Gated Destruction, Proof-Driven QA, Codex parallel outsource).',
+    'meta.desc': 'Guide for comad-world-extensions — Frontier-Lean v2.0: 34 hooks (core active) + 34 unified skills + 3 client rules across Claude Code, Codex, and Antigravity.',
     'brand.sub': 'Guide',
     'nav.home': 'Home',
     'nav.scheduler': 'Scheduler',
-    'h1': 'Extensions — <em>34 hooks + 21 skills + 7 rules</em>',
-    'page.desc': 'A self-evolution / safety / proof layer over Comad World (<code>~/.claude/</code>). Local-only extension for Claude Code OAuth users, zero external dependencies. Copy-based install, Python stdlib + bash only.',
+    'h1': 'Extensions — <em>34 hooks + 34 skills + 3 rules</em>',
+    'page.desc': 'A <strong>Frontier-Lean v2.0</strong> physical-boundary and 3-Way continuity layer uniting Claude Code, Codex, and Google Antigravity. Always-on rules stay <code>&le; 3.5 KB</code> per client; regex prose policing is retired in favor of deterministic irreversible guards and 20ms Zero-LLM <code>auto_checkpoint</code> recovery.',
     'tag.hooks': '34 hooks',
-    'tag.skills': '21 skills',
+    'tag.skills': '34 skills',
     'toc.install': 'Install',
     'toc.hooks': '34 hooks',
-    'toc.skills': '21 skills',
-    'toc.rules': '7 rules',
-    'tag.rules': '7 rules',
-    'rules.h2': '7 rules',
-    'rules.desc': 'What a hook can mechanically block becomes a hook; <strong>what only a person can judge</strong> stays a rule. Only patterns observed twice or more get promoted into <code>rules/</code>, and the evolve pipeline does the promoting. Judgments that resist always-on blocking — the ones where false positives would kill the guard — land here. Rules whose evidence lives in a single repo (sync-integrity, authz-server-side-every-path) moved into that repo\'s <code>.claude/rules/</code> on 2026-09-03.',
-    'th.rule': 'Rule',
-    'th.what': 'What it prevents',
-    'rule.guard': 'Guards watching too wide a surface — repeated false positives train people to ignore the guard, and that is when the guard dies',
-    'rule.egress': 'Treating fetched content as instructions — put a person on the path from ingest to egress',
-    'rule.order': 'Broad rules sitting above narrow ones in a first-match chain, making the narrow rule unreachable',
-    'rule.bundle': 'Dependencies of processes outside the bundler trace (spawned workers, separate processes) — the combination that works locally and only dies in deploy',
-    'rule.fe': 'The three causes of clipped text, preserving scroll across modals, and where to attach scrolling inside a sheet',
-    'rule.proto': 'Unconfirmed drafts leaking into production — paired with a hook that only runs when a marker is present',
-    'rule.secrets': 'Password hashes, tokens, cookies or API keys in a response payload — and redacted fields must survive a save round-trip as «empty = unchanged»',
+    'toc.skills': '34 skills',
+    'toc.rules': '3 rules',
+    'tag.rules': '3 rules',
+    'rules.h2': '3 client rules',
+    'rules.desc': 'The 2026-12-13 Frontier-Lean v2.0 overhaul retired the 58.6 KB always-on rule tax (7 domain files moved to repo-local linters and archives) into three <= 3.5 KB constitutional rule files across clients.',
+    'th.rule': 'Client Constitution',
+    'th.what': 'Role & Budget',
+    'rule.claude': '3.2 KB always-on constitution — Discord reply & native PreToolUse ask deploy boundary, autonomous reversible execution, 3-Way memory bridge',
+    'rule.codex': '3.4 KB always-on constitution — frontier autonomous routing (no forced tier downgrades), execution-proven adversarial review, 3-Way bridge & auto_checkpoint',
+    'rule.gemini': '3.4 KB plugin constitution — Turn Batching, secret-free comad-brain launcher, strict protojson SessionStart & PreToolUse boundary_guard.py',
     'toc.parallel': 'comad-parallel deep-dive',
     'toc.t6': 'T6 self-evolve loop',
     'toc.repo': 'Repo / License',
@@ -389,7 +401,7 @@ window.I18N_DICT = {
     'hook.uirender.r': 'UI files edited this turn must be rendered to a png before stopping (escape hatch: «렌더 생략 사유:»)',
     'hook.workerrec.r': 'Was every async worker recovered, re-instructed, ABANDONed or TaskStopped? (log-only for now)',
     'hook.ledger.r': 'Reminds at session end about test data still open in the ledger (warn only)',
-    'skills.h2': '21 skills',
+    'skills.h2': '34 skills',
     'th.skill': 'Skill',
     'th.purpose': 'Purpose',
     'th.binary': 'Key binaries',
@@ -431,39 +443,46 @@ window.I18N_DICT = {
     'repo.intro': 'GitHub: <a href="https://github.com/kinkos1234/comad-world-extensions" target="_blank" rel="noopener">kinkos1234/comad-world-extensions</a> · License: MIT · Zero external service dependencies (Python stdlib + bash only)',
     'repo.sister': '<strong>Sister repos</strong> — Together with <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 core modules) and <a href="https://github.com/kinkos1234/comad-studio">comad-studio</a> (6 visual/media generation skills), they form one system. Recommended install order: <strong>world → extensions → studio</strong>.',
     'footer.links': 'comad-world-extensions · <a href="https://github.com/kinkos1234/comad-world-extensions" style="color:var(--teal)">GitHub</a> · <a href="/comad">Landing page</a> · <a href="index.html">Guide home</a>',
-    'footer.sub': 'MIT License · 34 hooks + 15 skills'
+    'footer.sub': 'MIT License · 34 hooks + 34 unified skills + 3 client rules'
   },
   ko: {
     'skill.evolve': '개선 후보 수집',
     'skill.promote': '규칙 승격 검토와 훅 등록',
     'skill.init-project': '프로젝트 초기화',
-    'scope.desc': '아래 15종은 Extensions 설치 대상입니다. 운영 환경의 comad-* 21종은 여기서 harness-report를 제외한 14종, Studio 6종, 로컬 전용 comad-sound입니다. 규칙 7종은 별도 관리합니다.',
+    'skill.handoff': '3-Way 경량 인수인계(.comad/sessions/) 및 로컬 --archive 보관',
+    'skill.dream': '메모리 백업 후 중복 병합·압축 및 색인 복구',
+    'skill.sync': '단일 원본 스킬·규칙 드리프트 감사 및 3-Client 동기화',
+    'skill.poteto': 'pstack 기반 22개 엔지니어링 플레이북 라우팅 및 실행 증명 완결',
+    'skill.blast': '변경 영향 반경을 실행 증거(One Safety Fact)와 git 이력으로 역추적',
+    'skill.bench': '성능 수치 보고 전 7대 검증 질문(병목·물리 한계·교차 반복) 실측',
+    'skill.correct': '반복 실수를 Trust Pyramid 구조 계층(아키텍처→타입→린트→테스트)으로 차단',
+    'skill.unslop': '서술형 변명 주석·타입 억제 및 문서 상투어 제거',
+    'skill.verifygen': '프로젝트 전용 런타임 검증 스킬(verify-<app>) 및 형식 검증 생성',
+    'skill.worklog': '장시간 자율 실행 의사결정·증거·결과를 decisions.tsv로 감사',
+    'skill.sharpen': '모호한 요청을 원본 재료·검증 도구·외부 객관 체크 중심으로 심화',
+    'scope.desc': '단일 원본(core/skills) 통합 스킬은 총 34종입니다: 아래 Extensions 26종 + Studio 시각/미디어 6종 + Core 로컬 자산 2종(comad-photo · comad-sound)이 Claude Code · Codex · Google Antigravity 세 클라이언트에 동일하게 배포됩니다.',
     'ctx.desc': '컨텍스트가 30만 토큰을 넘으면 새 단계 시작 전 인수인계를 확인합니다.',
     'meta.title': 'Extensions — Comad 가이드',
-    'meta.desc': 'comad-world-extensions 가이드 — 34 hooks + 15 skills (T6 자가진화, Approval-Gated Destruction, Proof-Driven QA, Codex 병렬 외주)',
+    'meta.desc': 'comad-world-extensions 가이드 — Frontier-Lean v2.0: 34 hooks (core active) + 34 unified skills + 3 client rules (Claude Code · Codex · Antigravity 3-Way 연속성)',
     'brand.sub': '가이드',
     'nav.home': '홈',
     'nav.scheduler': '스케줄러',
-    'h1': 'Extensions — <em>34 hooks + 21 skills + 7 rules</em>',
-    'page.desc': '코마드월드(<code>~/.claude/</code>) 위에 얹는 자가진화·안전·증명 레이어. Claude Code OAuth 사용자를 위한 로컬 전용 확장, 외부 서비스 의존성 없음. 복사 기반 설치, Python stdlib + bash 만 사용.',
+    'h1': 'Extensions — <em>34 hooks + 34 skills + 3 rules</em>',
+    'page.desc': 'Claude Code · Codex · Google Antigravity를 하나의 연속된 작업 공간으로 묶는 <strong>Frontier-Lean v2.0</strong> 물리 경계·3-Way 작업 연속성 레이어. 상시 규칙은 클라이언트당 <code>&le; 3.5 KB</code>로 유지하고 자연어 정규식 <code>Stop</code> 검열 대신 비가역 실행 경계와 무인 <code>auto_checkpoint</code>만 기본 활성화합니다.',
     'tag.hooks': '34 hooks',
-    'tag.skills': '21 skills',
+    'tag.skills': '34 skills',
     'toc.install': '설치',
     'toc.hooks': '훅 34종',
-    'toc.skills': '스킬 21종',
-    'toc.rules': '규칙 7종',
-    'tag.rules': '7 rules',
-    'rules.h2': '규칙 7종',
-    'rules.desc': '훅이 기계적으로 막을 수 있는 것은 훅으로, <strong>판정이 사람 몫인 것</strong>은 규칙으로 남긴다. 같은 실수가 2회 이상 관측된 메모리만 <code>rules/</code> 로 승격되며, 승격은 evolve 파이프라인이 수행한다. 상시 차단이 어려운 판단(오탐이 잦아 가드가 죽는 영역)이 여기로 온다. 근거가 한 레포에만 있는 규칙(sync-integrity·authz-server-side-every-path)은 2026-09-03 부터 그 레포의 <code>.claude/rules/</code> 로 이관했다.',
-    'th.rule': '규칙',
-    'th.what': '무엇을 막나',
-    'rule.guard': '가드의 감시 범위가 넓어 오탐이 쌓이는 것 — 오탐이 반복되면 사람이 가드를 무시하고, 그 순간 가드가 죽는다',
-    'rule.egress': '외부에서 읽은 내용을 지시로 받아들이는 것 — 유입에서 유출로 이어지는 경로에 사람을 둔다',
-    'rule.order': '순차 first-match 체인에서 넓은 규칙이 위에 있어 좁은 규칙이 도달 불가가 되는 것',
-    'rule.bundle': '번들러 trace 밖 프로세스(spawn 워커·별도 프로세스)의 의존성 누락 — 로컬은 되는데 배포에서만 죽는 조합',
-    'rule.fe': '텍스트 잘림 3대 원인·모달 스크롤 보존·시트 안에서 스크롤을 어디에 거나',
-    'rule.proto': '확정되지 않은 시안이 프로덕션에 섞이는 것 — 마커가 있을 때만 도는 훅과 짝',
-    'rule.secrets': '응답 직렬화에 비밀번호 해시·토큰·쿠키·API 키를 싣는 것 — 가린(redact) 필드는 저장 왕복에서 «빈 값 = 변경 없음»으로 보존',
+    'toc.skills': '스킬 34종',
+    'toc.rules': '헌법 3종',
+    'tag.rules': '3 rules',
+    'rules.h2': '헌법 3종',
+    'rules.desc': '2026-12-13 Frontier-Lean v2.0 개편으로 기존 58.6 KB(규칙 7종) 상시 컨텍스트 세금을 걷어내고, 세 클라이언트의 상시 규칙을 각각 3.5 KB 이하 사용자 헌법 3종으로 단일화했습니다(기존 7종 도메인 규칙은 레포 로컬 린트 및 아카이브 참조로 이관).',
+    'th.rule': '클라이언트 헌법',
+    'th.what': '역할 및 예산',
+    'rule.claude': '3.2 KB 상시 헌법 — Discord 응답·프로드 배포 네이티브 ask 경계, 무질문 가역 실행 + Prove It Works, 3-Way 메모리 브릿지',
+    'rule.codex': '3.4 KB 상시 헌법 — 프론티어 자율 라우팅(강제 하위 강등 제거), 실행 증명 적대적 리뷰, 3-Way 메모리 브릿지 & 무인 auto_checkpoint',
+    'rule.gemini': '3.4 KB 플러그인 헌법 — Turn Batching, 시크릿 무복제 comad-brain 런처, strict protojson SessionStart & PreToolUse boundary_guard.py',
     'toc.parallel': 'comad-parallel 심화',
     'toc.t6': 'T6 자가진화 루프',
     'toc.repo': '레포 / 라이선스',
@@ -512,7 +531,7 @@ window.I18N_DICT = {
     'hook.uirender.r': '이번 턴에 UI 파일을 고쳤으면 렌더 png 없이는 종료 금지 (예외 «렌더 생략 사유:»)',
     'hook.workerrec.r': '스폰한 비동기 워커를 회수·재지시·ABANDON·TaskStop 중 하나로 처리했는지 (현재 기록만)',
     'hook.ledger.r': '장부에 남은 미정리 테스트 데이터를 세션 끝에 알린다 (경고만)',
-    'skills.h2': '스킬 21종',
+    'skills.h2': '스킬 34종',
     'th.skill': '스킬',
     'th.purpose': '목적',
     'th.binary': '핵심 바이너리',
@@ -554,7 +573,7 @@ window.I18N_DICT = {
     'repo.intro': 'GitHub: <a href="https://github.com/kinkos1234/comad-world-extensions" target="_blank" rel="noopener">kinkos1234/comad-world-extensions</a> &middot; 라이선스: MIT &middot; 외부 서비스 의존성 0 (Python stdlib + bash 만 사용)',
     'repo.sister': '<strong>자매 레포</strong> &mdash; <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 핵심 모듈) + <a href="https://github.com/kinkos1234/comad-studio">comad-studio</a> (5 시각/미디어 생성) 와 함께 한 시스템을 이룹니다. 설치 순서 권장: <strong>world → extensions → studio</strong>.',
     'footer.links': 'comad-world-extensions · <a href="https://github.com/kinkos1234/comad-world-extensions" style="color:var(--teal)">GitHub</a> · <a href="/comad">소개 페이지</a> · <a href="index.html">가이드 홈</a>',
-    'footer.sub': 'MIT License · 34 hooks + 15 skills'
+    'footer.sub': 'MIT License · 34 hooks + 34 unified skills + 3 client rules'
   }
 };
 </script>
