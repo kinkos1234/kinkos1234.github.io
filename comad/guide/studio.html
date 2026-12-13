@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta.title">Studio — Comad 가이드</title>
-<meta name="description" content="comad-studio 가이드 — 5 visual/media 생성 스킬 (image, motion, pptx, infographic, app-prototype)" data-i18n-meta="meta.desc">
+<meta name="description" content="comad-studio 가이드 — 6 visual/media 생성 스킬 (image, motion, pptx, infographic, app-prototype, brand-factory)" data-i18n-meta="meta.desc">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/guide.css">
 <link rel="stylesheet" href="/comad/assets/css/comad-shared.css">
@@ -41,6 +41,7 @@
     <a href="#motion" data-i18n="toc.motion">comad-motion</a>
     <a href="#pptx" data-i18n="toc.pptx">comad-pptx</a>
     <a href="#infographic" data-i18n="toc.infographic">comad-infographic</a>
+    <a href="#brand">comad-brand-factory</a>
     <a href="#prototype" data-i18n="toc.prototype">comad-app-prototype</a>
     <a href="#repo" data-i18n="toc.repo">레포 / 라이선스</a>
   </aside>
@@ -48,7 +49,7 @@
   <main>
 
     <div class="page-hero">
-      <h1 data-i18n-html="h1">Studio — <em>5 visual/media 생성 스킬</em></h1>
+      <h1 data-i18n-html="h1">Studio — <em>6 visual/media 생성 스킬</em></h1>
       <p class="page-desc" data-i18n-html="page.desc">
         Codex CLI 와 ffmpeg / Playwright / pptxgenjs 를 활용해서 한 문장 트리거로 이미지·영상·슬라이드·인포그래픽·앱 프로토타입을 뽑아내는 산출물 스튜디오.
         능동적 생성기 (사용자/Claude 가 명시적 호출).
@@ -58,7 +59,7 @@
         <span class="tag">Node.js</span>
         <span class="tag">Playwright</span>
         <span class="tag">ffmpeg</span>
-        <span class="tag warm" data-i18n="tag.skills">5 skills</span>
+        <span class="tag warm" data-i18n="tag.skills">6 skills</span>
         <span class="tag lime">47 MB w/ assets</span>
       </div>
     </div>
@@ -75,7 +76,7 @@ cd ~/Programmer/01-comad/comad-studio
 <span style="color:var(--text-dim)"># 의존성 진단 (codex, node, ffmpeg, python3, playwright 자동 검사)</span>
 ./doctor.sh</code></pre>
       <p data-i18n-html="install.note">
-        <code>install.sh</code> 가 5종 스킬을 <code>~/.claude/skills/</code> 로 복사. 기존 파일은 <code>.bak-&lt;UTC&gt;</code> 백업 후 덮어쓰기. 재실행 안전. 47 MB 중 약 90% 는 BGM/SFX (CC-BY 4.0).
+        <code>install.sh</code> 가 6종 스킬을 <code>~/.claude/skills/</code> 로 복사. 기존 파일은 <code>.bak-&lt;UTC&gt;</code> 백업 후 덮어쓰기. 재실행 안전. 47 MB 중 약 90% 는 BGM/SFX (CC-BY 4.0).
       </p>
     </section>
 
@@ -103,7 +104,7 @@ cd ~/Programmer/01-comad/comad-studio
       </table>
     </section>
 
-    <!-- ── 5종 스킬 ── -->
+    <!-- ── 6종 스킬 ── -->
     <section id="image">
       <h2><code>comad-image</code> — <span data-i18n="image.h2">7-mode 이미지 생성</span></h2>
       <p data-i18n-html="image.p1">Codex CLI 의 <code>/imagen</code> 기능을 사용해서 7가지 모드를 자동 감지: <strong>portrait · landscape · object · illustration · thumbnail · logo · conceptual</strong>. image-studio 시스템 프롬프트가 내면화되어 있어 한 문장 트리거로 충분.</p>
@@ -145,6 +146,7 @@ cd ~/Programmer/01-comad/comad-studio
     </section>
 
     <!-- ── 레포 ── -->
+    <section id="brand"><h2>comad-brand-factory</h2><p data-i18n="brand.desc">브랜드 가이드부터 이미지·영상·웹 제작과 납품용 ZIP 구성까지 관리합니다. Bash와 zip, 각 제작 도구가 필요합니다.</p><a href="https://github.com/kinkos1234/comad-world/tree/main/docs/game-studio">Game Studio · Playbook (KO) ↗</a></section>
     <section id="repo">
       <h2 data-i18n="repo.h2">레포 / 라이선스</h2>
       <p data-i18n-html="repo.intro">
@@ -154,7 +156,7 @@ cd ~/Programmer/01-comad/comad-studio
       <div class="callout lime" data-i18n-html="repo.sister">
         <strong>자매 레포</strong> &mdash;
         <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 핵심 모듈) +
-        <a href="https://github.com/kinkos1234/comad-world-extensions">comad-world-extensions</a> (9 hooks + 5 skills) 와 함께 한 시스템을 이룹니다.
+        <a href="https://github.com/kinkos1234/comad-world-extensions">comad-world-extensions</a> (34 hooks + 15 skills) 와 함께 한 시스템을 이룹니다.
         설치 순서 권장: <strong>world → extensions → studio</strong>.
       </div>
     </section>
@@ -164,20 +166,21 @@ cd ~/Programmer/01-comad/comad-studio
 
 <footer style="text-align:center;color:var(--text-dim);font-size:0.78rem;padding:3rem 1rem 4rem;border-top:1px solid var(--border);margin-top:4rem;">
   <div data-i18n-html="footer.links">comad-studio · <a href="https://github.com/kinkos1234/comad-studio" style="color:var(--amber)">GitHub</a> · <a href="/comad">소개 페이지</a> · <a href="index.html">가이드 홈</a></div>
-  <div style="margin-top:0.5rem;" data-i18n="footer.sub">MIT (code) · CC-BY 4.0 (audio assets) · 5 visual/media generation skills</div>
+  <div style="margin-top:0.5rem;" data-i18n="footer.sub">MIT (code) · CC-BY 4.0 (audio assets) · 6 visual/media generation skills</div>
 </footer>
 
 <script>
 window.I18N_DICT = {
   en: {
+    'brand.desc': 'Coordinate brand guidelines, images, video and web assets, then package delivery files with Bash and zip. Each asset uses its own production tools.',
     'meta.title': 'Studio — Comad Guide',
-    'meta.desc': 'Guide for comad-studio — 5 visual/media generation skills (image, motion, pptx, infographic, app-prototype).',
+    'meta.desc': 'Guide for comad-studio — 6 visual/media generation skills (image, motion, pptx, infographic, app-prototype, brand-factory).',
     'brand.sub': 'Guide',
     'nav.home': 'Home',
     'nav.scheduler': 'Scheduler',
-    'h1': 'Studio — <em>5 visual/media generation skills</em>',
+    'h1': 'Studio — <em>6 visual/media generation skills</em>',
     'page.desc': 'A generation studio that uses Codex CLI + ffmpeg / Playwright / pptxgenjs to produce images, videos, slides, infographics, and app prototypes from one-sentence triggers. Active generators (explicitly invoked).',
-    'tag.skills': '5 skills',
+    'tag.skills': '6 skills',
     'toc.install': 'Install + doctor',
     'toc.deps': 'Dependency matrix',
     'toc.image': 'comad-image',
@@ -187,7 +190,7 @@ window.I18N_DICT = {
     'toc.prototype': 'comad-app-prototype',
     'toc.repo': 'Repo / License',
     'install.h2': 'Install + doctor',
-    'install.note': '<code>install.sh</code> copies the 5 skills into <code>~/.claude/skills/</code>. Existing files backed up to <code>.bak-&lt;UTC&gt;</code>. Re-run safely. About 90% of the 47 MB is BGM/SFX (CC-BY 4.0).',
+    'install.note': '<code>install.sh</code> copies the 6 skills into <code>~/.claude/skills/</code>. Existing files backed up to <code>.bak-&lt;UTC&gt;</code>. Re-run safely. About 90% of the 47 MB is BGM/SFX (CC-BY 4.0).',
     'deps.h2': 'Dependency matrix',
     'deps.desc': '<code>./doctor.sh</code> auto-diagnoses and prints install commands for any gap. Each skill also checks its own deps at trigger time.',
     'th.dep': 'Dependency',
@@ -218,19 +221,20 @@ window.I18N_DICT = {
     'proto.trigger': '<strong>Triggers</strong> — "app prototype", "iPhone mockup", "iOS screen", "Android screen", "desktop app UI", "browser mockup" / "앱 프로토타입", "iPhone 화면"',
     'repo.h2': 'Repo / License',
     'repo.intro': 'GitHub: <a href="https://github.com/kinkos1234/comad-studio" target="_blank" rel="noopener">kinkos1234/comad-studio</a> · Code license: MIT · BGM/SFX: CC-BY 4.0 (attribution required)',
-    'repo.sister': '<strong>Sister repos</strong> — Together with <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 core modules) and <a href="https://github.com/kinkos1234/comad-world-extensions">comad-world-extensions</a> (9 hooks + 5 skills), they form one system. Recommended install order: <strong>world → extensions → studio</strong>.',
+    'repo.sister': '<strong>Sister repos</strong> — Together with <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 core modules) and <a href="https://github.com/kinkos1234/comad-world-extensions">comad-world-extensions</a> (34 hooks + 15 skills), they form one system. Recommended install order: <strong>world → extensions → studio</strong>.',
     'footer.links': 'comad-studio · <a href="https://github.com/kinkos1234/comad-studio" style="color:var(--amber)">GitHub</a> · <a href="/comad">Landing page</a> · <a href="index.html">Guide home</a>',
-    'footer.sub': 'MIT (code) · CC-BY 4.0 (audio assets) · 5 visual/media generation skills'
+    'footer.sub': 'MIT (code) · CC-BY 4.0 (audio assets) · 6 visual/media generation skills'
   },
   ko: {
+    'brand.desc': '브랜드 가이드부터 이미지·영상·웹 제작과 납품용 ZIP 구성까지 관리합니다. Bash와 zip, 각 제작 도구가 필요합니다.',
     'meta.title': 'Studio — Comad 가이드',
-    'meta.desc': 'comad-studio 가이드 — 5 visual/media 생성 스킬 (image, motion, pptx, infographic, app-prototype)',
+    'meta.desc': 'comad-studio 가이드 — 6 visual/media 생성 스킬 (image, motion, pptx, infographic, app-prototype, brand-factory)',
     'brand.sub': '가이드',
     'nav.home': '홈',
     'nav.scheduler': '스케줄러',
-    'h1': 'Studio — <em>5 visual/media 생성 스킬</em>',
+    'h1': 'Studio — <em>6 visual/media 생성 스킬</em>',
     'page.desc': 'Codex CLI 와 ffmpeg / Playwright / pptxgenjs 를 활용해서 한 문장 트리거로 이미지·영상·슬라이드·인포그래픽·앱 프로토타입을 뽑아내는 산출물 스튜디오. 능동적 생성기 (사용자/Claude 가 명시적 호출).',
-    'tag.skills': '5 skills',
+    'tag.skills': '6 skills',
     'toc.install': '설치 + doctor',
     'toc.deps': '의존성 매트릭스',
     'toc.image': 'comad-image',
@@ -240,7 +244,7 @@ window.I18N_DICT = {
     'toc.prototype': 'comad-app-prototype',
     'toc.repo': '레포 / 라이선스',
     'install.h2': '설치 + doctor',
-    'install.note': '<code>install.sh</code> 가 5종 스킬을 <code>~/.claude/skills/</code> 로 복사. 기존 파일은 <code>.bak-&lt;UTC&gt;</code> 백업 후 덮어쓰기. 재실행 안전. 47 MB 중 약 90% 는 BGM/SFX (CC-BY 4.0).',
+    'install.note': '<code>install.sh</code> 가 6종 스킬을 <code>~/.claude/skills/</code> 로 복사. 기존 파일은 <code>.bak-&lt;UTC&gt;</code> 백업 후 덮어쓰기. 재실행 안전. 47 MB 중 약 90% 는 BGM/SFX (CC-BY 4.0).',
     'deps.h2': '의존성 매트릭스',
     'deps.desc': '<code>./doctor.sh</code> 가 자동 진단. 부족한 의존성 + 설치 명령 알려줌. 스킬마다 자체 deps check 도 트리거 시점에 동작.',
     'th.dep': '의존성',
@@ -271,9 +275,9 @@ window.I18N_DICT = {
     'proto.trigger': '<strong>트리거</strong> &mdash; "앱 프로토타입", "iPhone 화면", "iOS 화면", "Android 화면", "데스크톱 앱 UI", "브라우저 목업", "UI 프로토타입", "앱 플로우 만들어줘" / "app prototype", "iPhone mockup", "Android screen", "browser mockup"',
     'repo.h2': '레포 / 라이선스',
     'repo.intro': 'GitHub: <a href="https://github.com/kinkos1234/comad-studio" target="_blank" rel="noopener">kinkos1234/comad-studio</a> &middot; 코드 라이선스: MIT &middot; BGM/SFX: CC-BY 4.0 (attribution 필요)',
-    'repo.sister': '<strong>자매 레포</strong> &mdash; <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 핵심 모듈) + <a href="https://github.com/kinkos1234/comad-world-extensions">comad-world-extensions</a> (9 hooks + 5 skills) 와 함께 한 시스템을 이룹니다. 설치 순서 권장: <strong>world → extensions → studio</strong>.',
+    'repo.sister': '<strong>자매 레포</strong> &mdash; <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 핵심 모듈) + <a href="https://github.com/kinkos1234/comad-world-extensions">comad-world-extensions</a> (34 hooks + 15 skills) 와 함께 한 시스템을 이룹니다. 설치 순서 권장: <strong>world → extensions → studio</strong>.',
     'footer.links': 'comad-studio · <a href="https://github.com/kinkos1234/comad-studio" style="color:var(--amber)">GitHub</a> · <a href="/comad">소개 페이지</a> · <a href="index.html">가이드 홈</a>',
-    'footer.sub': 'MIT (code) · CC-BY 4.0 (audio assets) · 5 visual/media generation skills'
+    'footer.sub': 'MIT (code) · CC-BY 4.0 (audio assets) · 6 visual/media generation skills'
   }
 };
 </script>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-i18n="meta.title">Extensions — Comad 가이드</title>
-<meta name="description" content="comad-world-extensions 가이드 — 9 hooks + 12 skills (T6 자가진화, Approval-Gated Destruction, Proof-Driven QA, Codex 병렬 외주)" data-i18n-meta="meta.desc">
+<meta name="description" content="comad-world-extensions 가이드 — 34 hooks + 15 skills (T6 자가진화, Approval-Gated Destruction, Proof-Driven QA, Codex 병렬 외주)" data-i18n-meta="meta.desc">
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/css/guide.css">
 <link rel="stylesheet" href="/comad/assets/css/comad-shared.css">
@@ -36,7 +36,7 @@
   <aside class="toc">
     <div class="toc-title">Extensions</div>
     <a href="#install" data-i18n="toc.install">설치</a>
-    <a href="#hooks" data-i18n="toc.hooks">훅 33종</a>
+    <a href="#hooks" data-i18n="toc.hooks">훅 34종</a>
     <a href="#rules" data-i18n="toc.rules">규칙 7종</a>
     <a href="#skills" data-i18n="toc.skills">스킬 21종</a>
     <a href="#parallel" data-i18n="toc.parallel">comad-parallel 심화</a>
@@ -47,7 +47,7 @@
   <main>
 
     <div class="page-hero">
-      <h1 data-i18n-html="h1">Extensions — <em>33 hooks + 21 skills + 7 rules</em></h1>
+      <h1 data-i18n-html="h1">Extensions — <em>34 hooks + 21 skills + 7 rules</em></h1>
       <p class="page-desc" data-i18n-html="page.desc">
         코마드월드(<code>~/.claude/</code>) 위에 얹는 자가진화·안전·증명 레이어. Claude Code OAuth 사용자를 위한 로컬 전용 확장,
         외부 서비스 의존성 없음. 복사 기반 설치, Python stdlib + bash 만 사용.
@@ -55,10 +55,10 @@
       <div class="tag-row">
         <span class="tag">Python 3</span>
         <span class="tag">bash</span>
-        <span class="tag accent" data-i18n="tag.hooks">33 hooks</span>
+        <span class="tag accent" data-i18n="tag.hooks">34 hooks</span>
         <span class="tag warm" data-i18n="tag.skills">21 skills</span>
         <span class="tag" data-i18n="tag.rules">7 rules</span>
-        <span class="tag lime">zero deps</span>
+
       </div>
     </div>
 
@@ -73,7 +73,7 @@ cd ~/Programmer/01-comad/comad-world-extensions
 ./install.sh
 
 <span style="color:var(--text-dim)"># 설치 후 두 가지 수동 작업:</span>
-<span style="color:var(--text-dim)"># 1. ~/.claude/settings.json 의 hooks 블록에 9개 훅 등록</span>
+<span style="color:var(--text-dim)"># 1. ~/.claude/settings.json 의 hooks 블록에 사용할 훅 등록</span>
 <span style="color:var(--text-dim)">#    (install.sh 종료 시 스니펫 출력)</span>
 <span style="color:var(--text-dim)"># 2. ~/.claude/CLAUDE.md 에 T6 섹션 추가</span></code></pre>
       <div class="callout teal" data-i18n-html="install.note">
@@ -82,12 +82,12 @@ cd ~/Programmer/01-comad/comad-world-extensions
       </div>
     </section>
 
-    <!-- ── 훅 33종 ── -->
+    <!-- ── 훅 34종 ── -->
     <section id="hooks">
-      <h2 data-i18n="hooks.h2">훅 33종</h2>
-      <p class="page-desc" data-i18n="hooks.desc">pre-tool-use 21개 + Stop 12개. 2026-09-03 개편(3개월 감사: 교정 178건)으로 하드 게이트 7종(agent-contract·deploy-approval·still-broken-edit·claim-done·discord-reply·numbered-requirements-echo·ui-render)은 exit 2 로 차단하고, 나머지는 경고·로그(exit 0). 일부는 환경변수 <code>COMAD_*_BLOCK=1</code> 로 exit 2 승격 가능.</p>
+      <h2 data-i18n="hooks.h2">훅 34종</h2>
+      <p class="page-desc" data-i18n="hooks.desc">pre-tool-use 22개 + Stop 12개. 2026-09-03 개편(3개월 감사: 교정 178건)으로 하드 게이트 7종(agent-contract·deploy-approval·still-broken-edit·claim-done·discord-reply·numbered-requirements-echo·ui-render)은 exit 2 로 차단하고, 나머지는 경고·로그(exit 0). 일부는 환경변수 <code>COMAD_*_BLOCK=1</code> 로 exit 2 승격 가능.</p>
 
-      <h3 data-i18n="hooks.pre.h3">pre-tool-use (21종)</h3>
+      <h3 data-i18n="hooks.pre.h3">pre-tool-use (22종)</h3>
       <table class="data-table">
         <thead><tr>
           <th data-i18n="th.hook">훅</th>
@@ -117,6 +117,7 @@ cd ~/Programmer/01-comad/comad-world-extensions
           <tr><td><code>still-broken-edit-gate</code></td><td data-i18n="hook.stillbroken.r">«여전히» 3회째부터 가설 문서 없이는 코드를 만지지 못한다 — 같은 층 패치 반복 차단</td><td>still-broken 카운트 ≥3 + Write/Edit</td><td><code>hypotheses*.md</code> 작성</td></tr>
           <tr><td><code>recurring-fix-needs-test</code></td><td data-i18n="hook.recurtest.r">30일 내 같은 scope 의 fix 2회째는 테스트 파일 변경을 동반해야 push</td><td><code>git push</code> (fix 커밋)</td><td>exit 2</td></tr>
           <tr><td><code>authz-path-enumeration</code></td><td data-i18n="hook.authzpath.r">권한 판정을 바꾸는 push 는 커밋 메시지에 닿는 경로(page·api·action·nav·proxy)를 열거해야 한다</td><td><code>git push</code> (권한 diff)</td><td>exit 2</td></tr>
+          <tr><td><code>ctx-hard-gate</code></td><td data-i18n="ctx.desc">컨텍스트가 30만 토큰을 넘으면 새 단계 시작 전 인수인계를 확인합니다.</td><td>Workflow / Skill / Agent</td><td>COMAD_CTX_GATE_THRESHOLD</td></tr>
         </tbody>
       </table>
 
@@ -170,6 +171,7 @@ cd ~/Programmer/01-comad/comad-world-extensions
     <!-- ── 스킬 21종 ── -->
     <section id="skills">
       <h2 data-i18n="skills.h2">스킬 21종</h2>
+      <p data-i18n="scope.desc">아래 15종은 Extensions 설치 대상입니다. 운영 환경의 comad-* 21종은 여기서 harness-report를 제외한 14종, Studio 6종, 로컬 전용 comad-sound입니다. 규칙 7종은 별도 관리합니다.</p><p><a href="studio.html">Studio ↗</a> · <a href="https://github.com/kinkos1234/comad-world/tree/main/docs/game-studio">Game Studio ↗</a></p>
       <table class="data-table">
         <thead><tr>
           <th data-i18n="th.skill">스킬</th>
@@ -189,6 +191,9 @@ cd ~/Programmer/01-comad/comad-world-extensions
           <tr><td><code>harness-report</code></td><td data-i18n="skill.hr.p">Loopy-Era 5축 하네스 점수 + 비용/efficiency(notional, composite와 분리) 측정 → results.tsv 추세 + HTML 대시보드</td><td><code>harness-report.py</code>, <code>collect-cost.py</code>, <code>dashboard.py</code></td></tr>
           <tr><td><code>comad-recall</code> <span class="tag" style="font-size:0.7em">⚠️ comad-brain</span></td><td data-i18n="skill.rc.p">comad-brain(Neo4j) 출처-인덱스 리콜 — 주제의 실재 기사·기술계보. claim 은 미검증이라 헤지. recency 질문 +3.12 lift(블라인드 A/B 측정)</td><td><code>recall.sh</code></td></tr>
           <tr><td><code>comad-foresight</code> <span class="tag" style="font-size:0.7em">⚠️ comad-brain</span></td><td data-i18n="skill.fs.p">brain hot클러스터 → 10렌즈(손자·탈레브·헤겔…) 전략 foresight + 주간 통합 인텔리전스 리포트. plain 대비 +1.375 lift. comad-eye 컨셉 승계</td><td><code>cluster.sh</code>, <code>digest.sh</code>, <code>run.sh</code></td></tr>
+          <tr><td><code>comad-evolve</code></td><td data-i18n="skill.evolve">개선 후보 수집</td><td><code>cron-harvest.sh</code></td></tr>
+          <tr><td><code>comad-promote</code></td><td data-i18n="skill.promote">규칙 승격 검토와 훅 등록</td><td><code>promote-dryrun.py / register-hook.py</code></td></tr>
+          <tr><td><code>comad-init-project</code></td><td data-i18n="skill.init-project">프로젝트 초기화</td><td><code>init-project.py</code></td></tr>
         </tbody>
       </table>
     </section>
@@ -300,23 +305,28 @@ parallel.sh run-all "프로젝트 컨텍스트"
 
 <footer style="text-align:center;color:var(--text-dim);font-size:0.78rem;padding:3rem 1rem 4rem;border-top:1px solid var(--border);margin-top:4rem;">
   <div data-i18n-html="footer.links">comad-world-extensions · <a href="https://github.com/kinkos1234/comad-world-extensions" style="color:var(--teal)">GitHub</a> · <a href="/comad">소개 페이지</a> · <a href="index.html">가이드 홈</a></div>
-  <div style="margin-top:0.5rem;" data-i18n="footer.sub">MIT License · 9 hooks + 12 skills · zero external deps</div>
+  <div style="margin-top:0.5rem;" data-i18n="footer.sub">MIT License · 34 hooks + 15 skills</div>
 </footer>
 
 <script>
 window.I18N_DICT = {
   en: {
+    'skill.evolve': 'Collect improvement candidates',
+    'skill.promote': 'Review rules and register hooks',
+    'skill.init-project': 'Initialize a project',
+    'scope.desc': 'Extensions installs the 15 entries below. The 21 local comad-* directories include 14 of these (excluding harness-report), six Studio skills and the local comad-sound assets. The seven rules are managed separately.',
+    'ctx.desc': 'Check for a handoff before a new phase above 300,000 context tokens.',
     'meta.title': 'Extensions — Comad Guide',
-    'meta.desc': 'Guide for comad-world-extensions — 9 hooks + 12 skills (T6 self-evolve, Approval-Gated Destruction, Proof-Driven QA, Codex parallel outsource).',
+    'meta.desc': 'Guide for comad-world-extensions — 34 hooks + 15 skills (T6 self-evolve, Approval-Gated Destruction, Proof-Driven QA, Codex parallel outsource).',
     'brand.sub': 'Guide',
     'nav.home': 'Home',
     'nav.scheduler': 'Scheduler',
-    'h1': 'Extensions — <em>33 hooks + 21 skills + 7 rules</em>',
+    'h1': 'Extensions — <em>34 hooks + 21 skills + 7 rules</em>',
     'page.desc': 'A self-evolution / safety / proof layer over Comad World (<code>~/.claude/</code>). Local-only extension for Claude Code OAuth users, zero external dependencies. Copy-based install, Python stdlib + bash only.',
-    'tag.hooks': '33 hooks',
+    'tag.hooks': '34 hooks',
     'tag.skills': '21 skills',
     'toc.install': 'Install',
-    'toc.hooks': '33 hooks',
+    'toc.hooks': '34 hooks',
     'toc.skills': '21 skills',
     'toc.rules': '7 rules',
     'tag.rules': '7 rules',
@@ -337,9 +347,9 @@ window.I18N_DICT = {
     'install.h2': 'Install',
     'install.intro': 'One command copies hooks/skills/config into <code>~/.claude/</code>. Existing files backed up to <code>.bak-&lt;UTC&gt;</code> before overwrite. Re-run safely.',
     'install.note': '<strong>Prerequisite</strong> — comad-world should be installed first (assumes its <code>~/.claude/</code> directory layout). Hooks/skills work without it but the <code>brain</code>/<code>ear</code> integration scenarios are limited.',
-    'hooks.h2': '33 hooks',
-    'hooks.desc': '21 pre-tool-use + 12 Stop. The 2026-09-03 overhaul (a three-month audit, 178 user corrections) made seven of them hard exit-2 gates (agent-contract · deploy-approval · still-broken-edit · claim-done · discord-reply · numbered-requirements-echo · ui-render); the rest warn and log (exit 0). Some can be escalated with <code>COMAD_*_BLOCK=1</code>.',
-    'hooks.pre.h3': 'pre-tool-use (21)',
+    'hooks.h2': '34 hooks',
+    'hooks.desc': '22 pre-tool-use + 12 Stop. The 2026-09-03 overhaul (a three-month audit, 178 user corrections) made seven of them hard exit-2 gates (agent-contract · deploy-approval · still-broken-edit · claim-done · discord-reply · numbered-requirements-echo · ui-render); the rest warn and log (exit 0). Some can be escalated with <code>COMAD_*_BLOCK=1</code>.',
+    'hooks.pre.h3': 'pre-tool-use (22)',
     'hooks.stop.h3': 'Stop (12)',
     'th.hook': 'Hook',
     'th.role': 'Role',
@@ -419,22 +429,27 @@ window.I18N_DICT = {
     't6.parallel.note': '<strong>Parallel coupling</strong> — When a <code>parallel</code> worker commits with <code>fix:</code>/<code>feat:</code> prefix, the next session\'s t6-capture auto-picks it up → <code>/comad-learn</code> can analyze. Recommend including "When done, create a git commit with prefix fix: or feat:" in worker instructions.',
     'repo.h2': 'Repo / License',
     'repo.intro': 'GitHub: <a href="https://github.com/kinkos1234/comad-world-extensions" target="_blank" rel="noopener">kinkos1234/comad-world-extensions</a> · License: MIT · Zero external service dependencies (Python stdlib + bash only)',
-    'repo.sister': '<strong>Sister repos</strong> — Together with <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 core modules) and <a href="https://github.com/kinkos1234/comad-studio">comad-studio</a> (5 visual/media generation skills), they form one system. Recommended install order: <strong>world → extensions → studio</strong>.',
+    'repo.sister': '<strong>Sister repos</strong> — Together with <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 core modules) and <a href="https://github.com/kinkos1234/comad-studio">comad-studio</a> (6 visual/media generation skills), they form one system. Recommended install order: <strong>world → extensions → studio</strong>.',
     'footer.links': 'comad-world-extensions · <a href="https://github.com/kinkos1234/comad-world-extensions" style="color:var(--teal)">GitHub</a> · <a href="/comad">Landing page</a> · <a href="index.html">Guide home</a>',
-    'footer.sub': 'MIT License · 9 hooks + 12 skills · zero external deps'
+    'footer.sub': 'MIT License · 34 hooks + 15 skills'
   },
   ko: {
+    'skill.evolve': '개선 후보 수집',
+    'skill.promote': '규칙 승격 검토와 훅 등록',
+    'skill.init-project': '프로젝트 초기화',
+    'scope.desc': '아래 15종은 Extensions 설치 대상입니다. 운영 환경의 comad-* 21종은 여기서 harness-report를 제외한 14종, Studio 6종, 로컬 전용 comad-sound입니다. 규칙 7종은 별도 관리합니다.',
+    'ctx.desc': '컨텍스트가 30만 토큰을 넘으면 새 단계 시작 전 인수인계를 확인합니다.',
     'meta.title': 'Extensions — Comad 가이드',
-    'meta.desc': 'comad-world-extensions 가이드 — 9 hooks + 12 skills (T6 자가진화, Approval-Gated Destruction, Proof-Driven QA, Codex 병렬 외주)',
+    'meta.desc': 'comad-world-extensions 가이드 — 34 hooks + 15 skills (T6 자가진화, Approval-Gated Destruction, Proof-Driven QA, Codex 병렬 외주)',
     'brand.sub': '가이드',
     'nav.home': '홈',
     'nav.scheduler': '스케줄러',
-    'h1': 'Extensions — <em>33 hooks + 21 skills + 7 rules</em>',
+    'h1': 'Extensions — <em>34 hooks + 21 skills + 7 rules</em>',
     'page.desc': '코마드월드(<code>~/.claude/</code>) 위에 얹는 자가진화·안전·증명 레이어. Claude Code OAuth 사용자를 위한 로컬 전용 확장, 외부 서비스 의존성 없음. 복사 기반 설치, Python stdlib + bash 만 사용.',
-    'tag.hooks': '33 hooks',
+    'tag.hooks': '34 hooks',
     'tag.skills': '21 skills',
     'toc.install': '설치',
-    'toc.hooks': '훅 33종',
+    'toc.hooks': '훅 34종',
     'toc.skills': '스킬 21종',
     'toc.rules': '규칙 7종',
     'tag.rules': '7 rules',
@@ -455,9 +470,9 @@ window.I18N_DICT = {
     'install.h2': '설치',
     'install.intro': '한 명령으로 hooks/skills/config 가 <code>~/.claude/</code> 에 복사됩니다. 기존 파일은 <code>.bak-&lt;UTC&gt;</code> 백업 후 덮어쓰기. 재실행 안전.',
     'install.note': '<strong>전제</strong> &mdash; comad-world 가 먼저 설치되어 있어야 합니다 (<code>~/.claude/</code> 디렉터리 구조 가정). comad-world 가 없어도 hooks/skills 자체는 동작하지만 <code>brain</code>/<code>ear</code> 와의 연동 시나리오는 제한됩니다.',
-    'hooks.h2': '훅 33종',
-    'hooks.desc': 'pre-tool-use 21개 + Stop 12개. 2026-09-03 개편(3개월 감사: 교정 178건)으로 하드 게이트 7종(agent-contract·deploy-approval·still-broken-edit·claim-done·discord-reply·numbered-requirements-echo·ui-render)은 exit 2 로 차단하고, 나머지는 경고·로그(exit 0). 일부는 환경변수 <code>COMAD_*_BLOCK=1</code> 로 exit 2 승격 가능.',
-    'hooks.pre.h3': 'pre-tool-use (21종)',
+    'hooks.h2': '훅 34종',
+    'hooks.desc': 'pre-tool-use 22개 + Stop 12개. 2026-09-03 개편(3개월 감사: 교정 178건)으로 하드 게이트 7종(agent-contract·deploy-approval·still-broken-edit·claim-done·discord-reply·numbered-requirements-echo·ui-render)은 exit 2 로 차단하고, 나머지는 경고·로그(exit 0). 일부는 환경변수 <code>COMAD_*_BLOCK=1</code> 로 exit 2 승격 가능.',
+    'hooks.pre.h3': 'pre-tool-use (22종)',
     'hooks.stop.h3': 'Stop (12종)',
     'th.hook': '훅',
     'th.role': '역할',
@@ -539,7 +554,7 @@ window.I18N_DICT = {
     'repo.intro': 'GitHub: <a href="https://github.com/kinkos1234/comad-world-extensions" target="_blank" rel="noopener">kinkos1234/comad-world-extensions</a> &middot; 라이선스: MIT &middot; 외부 서비스 의존성 0 (Python stdlib + bash 만 사용)',
     'repo.sister': '<strong>자매 레포</strong> &mdash; <a href="https://github.com/kinkos1234/comad-world">comad-world</a> (8 핵심 모듈) + <a href="https://github.com/kinkos1234/comad-studio">comad-studio</a> (5 시각/미디어 생성) 와 함께 한 시스템을 이룹니다. 설치 순서 권장: <strong>world → extensions → studio</strong>.',
     'footer.links': 'comad-world-extensions · <a href="https://github.com/kinkos1234/comad-world-extensions" style="color:var(--teal)">GitHub</a> · <a href="/comad">소개 페이지</a> · <a href="index.html">가이드 홈</a>',
-    'footer.sub': 'MIT License · 9 hooks + 12 skills · zero external deps'
+    'footer.sub': 'MIT License · 34 hooks + 15 skills'
   }
 };
 </script>
